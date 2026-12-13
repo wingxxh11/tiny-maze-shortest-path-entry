@@ -11,7 +11,7 @@ for text in re.findall(r'\n\D+', open(path.path).read()):
     dist[start] = 0
     queue = [start]
     for node in queue:
-        for nxt in node - 1, node + 1, node - size, node + size:
+        for nxt in node + 1, node - 1, node + size, node - size:
             if rows[nxt] > '#' and dist[nxt] == -1:
                 dist[nxt] = dist[node] + 1
                 queue.append(nxt)
